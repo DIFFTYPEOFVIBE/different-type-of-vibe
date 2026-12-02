@@ -51,11 +51,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: standardDisallow,
       },
     ],
-    sitemap: [
-      `${baseUrl}/sitemap.xml`,
-      `${baseUrl}/feed.xml`,
-      `${baseUrl}/google-feed.xml`,
-    ],
+    sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
   };
 }

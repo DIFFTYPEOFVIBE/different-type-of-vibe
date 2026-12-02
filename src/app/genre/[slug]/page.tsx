@@ -1,6 +1,20 @@
 import Storefront from '@/app/page';
 import Link from 'next/link';
 
+interface FeaturedVibeLink {
+  title: string;
+  href: string;
+  badge: string;
+  bpm: string;
+  desc: string;
+}
+
+interface QuickHubLink {
+  title: string;
+  href: string;
+  category: string;
+}
+
 interface GenreSEOConfig {
   metaTitle: string;
   metaDesc: string;
@@ -10,6 +24,8 @@ interface GenreSEOConfig {
   keywords: string[];
   reviewCount: number;
   faqs: { question: string; answer: string }[];
+  featuredVibes?: FeaturedVibeLink[];
+  quickHubs?: QuickHubLink[];
 }
 
 const GENRE_SEO_CONFIGS: Record<string, GenreSEOConfig> = {
@@ -51,6 +67,40 @@ const GENRE_SEO_CONFIGS: Record<string, GenreSEOConfig> = {
         answer: 'Yes! The VIP Standard Pass grants 5 commercial WAV licenses every month for just $9.99/mo, saving you over 90% compared to single purchases.',
       },
     ],
+    featuredVibes: [
+      {
+        title: 'J. Cole Type Beats',
+        href: '/vibe/j-cole-type-beats',
+        badge: 'Soulful Storytelling',
+        bpm: '85 - 94 BPM',
+        desc: 'Warm soulful boom bap beats, chopped jazz piano loops, and punchy uncompressed acoustic drum pockets.',
+      },
+      {
+        title: 'Joey Bada$$ Type Beats',
+        href: '/vibe/joey-badass-type-beats',
+        badge: '90s East Coast',
+        bpm: '90 BPM',
+        desc: 'Nostalgic East Coast drum swing, dusty vinyl cracks, and jazz saxophone chops for lyrical emcees.',
+      },
+      {
+        title: 'Hip-Hop Beats Hub',
+        href: '/genre/hip-hop-beats',
+        badge: 'Full Rap Catalog',
+        bpm: '80 - 140 BPM',
+        desc: 'Browse our complete hip-hop catalog crossing boom bap, melodic trap, and alternative styles.',
+      },
+      {
+        title: 'Trap Beats Hub',
+        href: '/genre/trap-beats',
+        badge: 'Heavy 808 Trap',
+        bpm: '120 - 150 BPM',
+        desc: 'Switch to modern 808 glides, crisp rolling hi-hats, and commercial trap licenses.',
+      },
+    ],
+    quickHubs: [
+      { title: '90 BPM Boom Bap Vibes', href: '/bpm/90-bpm-boom-bap-beats', category: 'BPM Hub' },
+      { title: '85 BPM Boombap Vibes', href: '/bpm/85-bpm-boombap-vibes', category: 'BPM Hub' },
+    ],
   },
   'trap-beats': {
     metaTitle: 'Trap Beats for Sale | Hard 808s, Dark Melodies & Leases | Different Type of Vibe',
@@ -90,6 +140,58 @@ const GENRE_SEO_CONFIGS: Record<string, GenreSEOConfig> = {
         answer: 'Yes. Exclusive rights buyouts are available for artists requiring complete sole ownership and immediate catalog removal.',
       },
     ],
+    featuredVibes: [
+      {
+        title: 'Drake Type Beats',
+        href: '/vibe/drake-type-beats',
+        badge: 'Trending #1',
+        bpm: '130 - 140 BPM',
+        desc: 'OVO-style dark ambient trap instrumentals, underwater filtered pads, and hard-hitting sliding 808 sub-bass.',
+      },
+      {
+        title: 'Travis Scott Type Beats',
+        href: '/vibe/travis-scott-type-beats',
+        badge: 'Psychedelic Trap',
+        bpm: '130 - 150 BPM',
+        desc: 'Rodeo and Utopia-inspired psychedelic trap with distorted 808s, haunting synth textures, and fast rolls.',
+      },
+      {
+        title: 'Lil Tecca Type Beats',
+        href: '/vibe/lil-tecca-type-beats',
+        badge: 'Melodic Bounce',
+        bpm: '130 BPM',
+        desc: 'Bouncy, upbeat melodic trap with bright acoustic guitar/synth plucks and fast rolling hi-hat patterns.',
+      },
+      {
+        title: 'Playboi Carti Type Beats',
+        href: '/vibe/playboi-carti-type-beats',
+        badge: 'Rage & Vamp',
+        bpm: '130 - 148 BPM',
+        desc: 'Aggressive synth-lead rage beats with blown-out distorted sub-bass and high-octane moshpit rhythms.',
+      },
+      {
+        title: 'Metro Boomin Type Beats',
+        href: '/vibe/metro-boomin-type-beats',
+        badge: 'Dark Cinematic',
+        bpm: '105 - 140 BPM',
+        desc: 'Dark cinematic bells, dramatic brass drops, and menacing minor-scale chord progressions.',
+      },
+      {
+        title: 'Future Type Beats',
+        href: '/vibe/future-type-beats',
+        badge: 'Atlanta Street Trap',
+        bpm: '130 - 140 BPM',
+        desc: 'Relentless Atlanta trap bounce, sliding 808 sub-lines, and hypnotic atmospheric pads.',
+      },
+    ],
+    quickHubs: [
+      { title: '85 BPM Dark Ambient Trap', href: '/bpm/85-bpm-dark-ambient-trap', category: 'BPM Hub' },
+      { title: '130 BPM Trap Beats', href: '/bpm/130-bpm-trap-beats', category: 'BPM Hub' },
+      { title: '140 BPM Melodic Trap', href: '/bpm/140-bpm-melodic-trap-beats', category: 'BPM Hub' },
+      { title: 'Miami Florida Detroit Trap Scene', href: '/scene/miami-florida-detroit-trap', category: 'Scene' },
+      { title: 'Hip-Hop Beats Catalog', href: '/genre/hip-hop-beats', category: 'Genre Hub' },
+      { title: 'Boom Bap Beats Catalog', href: '/genre/boom-bap-beats', category: 'Genre Hub' },
+    ],
   },
   'hip-hop-beats': {
     metaTitle: 'Hip Hop Beats for Sale | Buy Industry Instrumentals Online | Different Type of Vibe',
@@ -124,6 +226,58 @@ const GENRE_SEO_CONFIGS: Record<string, GenreSEOConfig> = {
         question: 'Can I release on streaming platforms without copyright strikes?',
         answer: 'Yes! 100% of the instrumentation is originally composed. We guarantee zero Content ID strikes or takedowns on Spotify and YouTube.',
       },
+    ],
+    featuredVibes: [
+      {
+        title: 'J. Cole Type Beats',
+        href: '/vibe/j-cole-type-beats',
+        badge: 'Soulful Golden-Era',
+        bpm: '85 - 94 BPM',
+        desc: 'Warm soulful boom bap beats, chopped jazz piano loops, and punchy uncompressed acoustic drum pockets.',
+      },
+      {
+        title: 'Drake Type Beats',
+        href: '/vibe/drake-type-beats',
+        badge: 'Melodic Rap & OVO',
+        bpm: '90 - 140 BPM',
+        desc: 'Late-night introspective storytelling beats, smooth vocal chops, and crisp drums for melodic rap.',
+      },
+      {
+        title: 'Skepta Type Beats',
+        href: '/vibe/skepta-ignorance-is-bliss-beats',
+        badge: 'UK Hip-Hop & Grime',
+        bpm: '140 BPM',
+        desc: 'Aggressive UK hip-hop cadence, hard bass stabs, and stripped-back relentless rhyme grooves.',
+      },
+      {
+        title: 'Joey Bada$$ Type Beats',
+        href: '/vibe/joey-badass-type-beats',
+        badge: '90s East Coast',
+        bpm: '90 BPM',
+        desc: 'Nostalgic East Coast drum swing, dusty vinyl cracks, and jazz saxophone chops for lyrical emcees.',
+      },
+      {
+        title: 'Boom Bap Beats Hub',
+        href: '/genre/boom-bap-beats',
+        badge: '90s Drum Breaks',
+        bpm: '85 - 96 BPM',
+        desc: 'Explore the full boom bap catalog featuring classic MPC drum breaks and warm Rhodes chords.',
+      },
+      {
+        title: 'Trap Beats Hub',
+        href: '/genre/trap-beats',
+        badge: 'Modern 808s',
+        bpm: '120 - 150 BPM',
+        desc: 'Switch over to heavy 808s, rolling hi-hats, and commercial trap licenses cleared for streaming.',
+      },
+    ],
+    quickHubs: [
+      { title: '108 BPM Afro R&B Love Beats', href: '/bpm/108-bpm-afro-rnb-love-beats', category: 'BPM Hub' },
+      { title: '90 BPM Boom Bap Beats', href: '/bpm/90-bpm-boom-bap-beats', category: 'BPM Hub' },
+      { title: 'Melancholic Post Malone Guitar', href: '/mood/melancholic-post-malone-guitar', category: 'Mood Hub' },
+      { title: 'Independent Music Licensing Guide', href: '/blog/music-licensing-guide-for-independent-artists', category: 'Guide' },
+      { title: 'Vocal Mixing Guide for Artists', href: '/blog/vocal-mixing-guide-for-artists', category: 'Guide' },
+      { title: 'How to Buy Beats Online (2026)', href: '/blog/how-to-buy-beats-online', category: 'Guide' },
     ],
   },
   'rb-instrumentals': {
@@ -435,6 +589,69 @@ export default async function GenrePage({ params }: { params: Promise<{ slug: st
         seoDescription={genreConfig ? genreConfig.seoDescription : `Stream and license studio-ready ${categoryName} produced by Onzieb. Instant untagged MP3, 24-bit WAV, and Trackout STEMS delivery cleared for Spotify, Apple Music, and commercial distribution.`}
       />
 
+      {/* Featured Artist Sound Catalogs & Striking Distance Sub-Clusters */}
+      {genreConfig && genreConfig.featuredVibes && genreConfig.featuredVibes.length > 0 && (
+        <section className="container mx-auto px-4 py-12 max-w-4xl">
+          <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-6 md:p-10 backdrop-blur-sm shadow-2xl space-y-8">
+            <div>
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold uppercase tracking-wider mb-3">
+                <span>🔥 Related Artist Vibes & Sound Hubs</span>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-white">
+                Featured {categoryName} Artist Catalogs & Sub-Genres
+              </h2>
+              <p className="text-neutral-400 text-sm mt-2 max-w-2xl leading-relaxed">
+                Explore dedicated catalogs tuned for specific artist flows, tempos, and sonic aesthetics. Each vibe includes untagged instant WAV downloads and commercial streaming licenses.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {genreConfig.featuredVibes.map((vibe, idx) => (
+                <Link
+                  key={idx}
+                  href={vibe.href}
+                  className="group block p-5 rounded-xl border border-neutral-800 bg-neutral-950/70 hover:border-purple-600/70 hover:bg-neutral-900/90 transition-all duration-200 shadow-md"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800/50">
+                      {vibe.badge}
+                    </span>
+                    <span className="text-[11px] font-mono text-neutral-400">{vibe.bpm}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-white group-hover:text-purple-400 transition-colors flex items-center justify-between">
+                    <span>{vibe.title}</span>
+                    <span className="text-neutral-500 group-hover:text-purple-400 group-hover:translate-x-1 transition-all text-sm">→</span>
+                  </h3>
+                  <p className="text-xs text-neutral-400 mt-2 leading-relaxed">
+                    {vibe.desc}
+                  </p>
+                </Link>
+              ))}
+            </div>
+
+            {genreConfig.quickHubs && genreConfig.quickHubs.length > 0 && (
+              <div className="pt-6 border-t border-neutral-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-3">
+                  ⚡ Quick Jump: Trending BPM, Mood & Scene Hubs
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {genreConfig.quickHubs.map((hub, idx) => (
+                    <Link
+                      key={idx}
+                      href={hub.href}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-950 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition"
+                    >
+                      <span className="text-[10px] text-purple-400 font-semibold">{hub.category}:</span>
+                      <span>{hub.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {genreConfig && genreConfig.faqs && genreConfig.faqs.length > 0 && (
         <section className="container mx-auto px-4 py-16 max-w-4xl">
           <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-6 md:p-10 backdrop-blur-sm shadow-2xl">
@@ -517,11 +734,28 @@ export default async function GenrePage({ params }: { params: Promise<{ slug: st
             </span>
             <div className="flex flex-wrap gap-2">
               <Link href="/vibe/drake-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Drake Type Beats</Link>
-              <Link href="/vibe/metro-boomin-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Metro Boomin Type Beats</Link>
-              <Link href="/vibe/travis-scott-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Travis Scott Type Beats</Link>
               <Link href="/vibe/j-cole-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">J. Cole Type Beats</Link>
+              <Link href="/vibe/travis-scott-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Travis Scott Type Beats</Link>
+              <Link href="/vibe/lil-tecca-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Lil Tecca Type Beats</Link>
+              <Link href="/vibe/skepta-ignorance-is-bliss-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Skepta Type Beats</Link>
+              <Link href="/vibe/metro-boomin-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Metro Boomin Type Beats</Link>
               <Link href="/vibe/future-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Future Type Beats</Link>
               <Link href="/vibe/playboi-carti-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Playboi Carti Type Beats</Link>
+              <Link href="/vibe/joey-badass-type-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Joey Bada$$ Type Beats</Link>
+            </div>
+          </div>
+
+          <div>
+            <span className="text-purple-400 font-bold text-xs uppercase tracking-wider block mb-3">
+              ⚡ High-Converting BPM & Scene Hubs
+            </span>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/bpm/85-bpm-dark-ambient-trap" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">85 BPM Dark Ambient Trap</Link>
+              <Link href="/bpm/108-bpm-afro-rnb-love-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">108 BPM Afro R&B Love Beats</Link>
+              <Link href="/bpm/130-bpm-trap-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">130 BPM Trap Beats</Link>
+              <Link href="/bpm/140-bpm-melodic-trap-beats" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">140 BPM Melodic Trap</Link>
+              <Link href="/scene/miami-florida-detroit-trap" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Miami Detroit Trap Scene</Link>
+              <Link href="/mood/melancholic-post-malone-guitar" className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 border border-neutral-800 transition">Melancholic Post Malone Guitar</Link>
             </div>
           </div>
         </div>
